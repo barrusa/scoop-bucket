@@ -9,7 +9,13 @@
             "hash": "d256b0a2278ae9104f6b8b9aff973ba7b9cabb65a15aabe57c84052718842f5a"
         }
     },
-    "extract_dir": "Windows - Standalone",
+    "pre_install": [
+        "$subDir = Get-ChildItem \"$dir\" -Directory | Select-Object -First 1",
+        "if ($subDir -and (Test-Path \"$($subDir.FullName)\\Clone Hero.exe\")) {",
+        "    Get-ChildItem $subDir.FullName | Move-Item -Destination $dir -Force",
+        "    Remove-Item $subDir.FullName -Recurse -Force",
+        "}"
+    ],
     "bin": [
         [
             "Clone Hero.exe",
