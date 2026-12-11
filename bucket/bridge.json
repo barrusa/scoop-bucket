@@ -1,0 +1,31 @@
+{
+    "version": "3.4.6",
+    "description": "A rhythm game chart searching and downloading tool for Chorus Encore (Clone Hero / YARG)",
+    "homepage": "https://github.com/Geomitron/Bridge",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Geomitron/Bridge/releases/download/v3.4.6/Bridge-Setup-3.4.6.exe#/dl.7z",
+            "hash": "eb1beda3c424279a9e60f0c224ba66eb04c658c0e6988aecdca8b1ef95db96d5"
+        }
+    },
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Recurse -Force -ErrorAction SilentlyContinue"
+    ],
+    "bin": "Bridge.exe",
+    "shortcuts": [
+        [
+            "Bridge.exe",
+            "Bridge"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Geomitron/Bridge/releases/download/v$version/Bridge-Setup-$version.exe#/dl.7z"
+            }
+        }
+    }
+}
