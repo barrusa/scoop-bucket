@@ -1,0 +1,41 @@
+{
+    "version": "1.1.0.6169",
+    "description": "Free rhythm game playable with 5 or 6 button guitar controllers, MIDI drum kits, game controllers, or keyboards",
+    "homepage": "https://clonehero.net",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/clonehero-game/releases/releases/download/v1.1.0.6169-final/CloneHero-Win-x64.zip",
+            "hash": "d256b0a2278ae9104f6b8b9aff973ba7b9cabb65a15aabe57c84052718842f5a"
+        }
+    },
+    "extract_dir": "Windows - Standalone",
+    "bin": [
+        [
+            "Clone Hero.exe",
+            "clonehero"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Clone Hero.exe",
+            "Clone Hero"
+        ]
+    ],
+    "persist": [
+        "GameData",
+        "PlayerData"
+    ],
+    "checkver": {
+        "github": "https://github.com/clonehero-game/releases",
+        "jsonpath": "$.tag_name",
+        "regex": "(?i)^(?<tag>v(?<version>[\\d.]+)(?:-[\\w.]+)?)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/clonehero-game/releases/releases/download/$matchTag/CloneHero-Win-x64.zip"
+            }
+        }
+    }
+}
