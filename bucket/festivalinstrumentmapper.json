@@ -1,0 +1,42 @@
+{
+    "version": "beta-4",
+    "description": "Maps Rock Band and Guitar Hero instruments as Xbox One instruments for Fortnite Festival",
+    "homepage": "https://github.com/InvoxiPlayGames/FestivalInstrumentMapper",
+    "license": "GPL-2.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/InvoxiPlayGames/FestivalInstrumentMapper/releases/download/beta-4/FestivalInstrumentMapper-Beta4.zip",
+            "hash": "8c4702b50e2635282d288e90db19f7c7173a95a358972c152d973e388075d185"
+        }
+    },
+    "pre_install": [
+        "$subDir = Get-ChildItem \"$dir\" -Directory | Select-Object -First 1",
+        "if ($subDir -and (Test-Path \"$($subDir.FullName)\\FestivalInstrumentMapper.exe\")) {",
+        "    Get-ChildItem $subDir.FullName | Move-Item -Destination $dir -Force",
+        "    Remove-Item $subDir.FullName -Recurse -Force",
+        "}"
+    ],
+    "bin": [
+        [
+            "FestivalInstrumentMapper.exe",
+            "festivalinstrumentmapper"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "FestivalInstrumentMapper.exe",
+            "FestivalInstrumentMapper"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/InvoxiPlayGames/FestivalInstrumentMapper/releases/latest",
+        "regex": "releases/download/(?<version>[^/]+)/(?<asset>FestivalInstrumentMapper[^\"]+\\.zip)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/InvoxiPlayGames/FestivalInstrumentMapper/releases/download/$version/$matchAsset"
+            }
+        }
+    }
+}
