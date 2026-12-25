@@ -1,12 +1,12 @@
 {
-    "version": "4.75.1",
+    "version": "5.0.1",
     "description": "A beautiful Plex music player for audiophiles, curators, and music explorers",
     "homepage": "https://www.plex.tv/plexamp/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://plexamp.plex.tv/desktop/Plexamp-4.75.1-x86_64-setup.exe",
-            "hash": "2cc037bf0f20b200c7904b9a8537dc9d5a1bf8495346a5ecc2dddaa5397dbe7a"
+            "url": "https://plexamp.plex.tv/desktop/Plexamp-5.0.1-x86_64-setup.exe",
+            "hash": "2b40b9c85b997b6fa16a7913369bd16d8ff8f8ce878331007b5720dfd4d9eeef"
         }
     },
     "pre_install": [
